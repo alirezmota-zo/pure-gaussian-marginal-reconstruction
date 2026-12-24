@@ -1,0 +1,272 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor}
+\usepackage{hyperref}
+\definecolor{linkblue}{RGB}{20,92,146}
+\hypersetup{colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue}
+\setlength{\emergencystretch}{1.5em}\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\title{Reconstruction of Pure Gaussian States from Tiny Marginal Purities:\\Near-Minimal Experiments and Stability Barriers}
+\author{Ali Reza Motavalli\thanks{Independent researcher.}}
+\date{}
+\makeatletter
+\input{ot1lmr.fd}
+\DeclareFontShape{OT1}{lmr}{m}{n}{<->rm-lmr10}{}
+\DeclareFontShape{OT1}{lmr}{bx}{n}{<->rm-lmbx10}{}
+\input{omslmsy.fd}
+\DeclareFontShape{OMS}{lmsy}{m}{n}{<->lmsy10}{}
+\input{omllmm.fd}
+\DeclareFontShape{OML}{lmm}{m}{it}{<->lmmi10}{}
+\DeclareFontShape{TU}{lmr}{bx}{n}{<->"[lmroman10-bold]:mapping=tex-text"}{}
+\DeclareFontShape{TU}{lmr}{m}{it}{<->"[lmroman10-italic]:mapping=tex-text"}{}
+\makeatother
+\begin{document}
+\maketitle
+\begin{abstract}
+For a centered pure Gaussian covariance on $n$ labelled single-mode parties, a marginal purity supplies one scalar, not a covariance block. We study reconstruction from purities on one, two, or three parties modulo local symplectic congruence and one simultaneous time reversal. Building on a previous exact reconstruction implication and generic rank certificates supplied with this preprint, we sharpen the acquisition-count analysis and separate pointwise generic reconstruction from uniform statistical recovery. Within the all-singletons/all-pairs and retained-rank proof strategy, for odd $n\ge35$ or any $n\ge61$ the additive count must be at least $5n+4$ above the generic quotient dimension $n(n-2)$. A cyclic triple menu attains this exact row-count floor on an infinite family; a neighboring menu uses $n(n-2)+5n+5$ readings, and independent exact rank calculations establish the stronger rank requirement at $n=17,19,23$. Neither row-count construction is an all-size rank proof. On compact regular reference sets, an explicit Taylor modulus and a global separation margin give a Lipschitz inverse against arbitrary bounded pure competitors and a parametric finite-shot upper bound. Conversely, actual pure bipartite signed-cycle Cayley covariances admit an exact all-cut determinant contrast, giving orbit separation of order $t$ and marginal-purity differences of order at most $t^\ell$ for even cycle length $\ell$. On this known two-point family, adaptive binary parity-string discrimination requires order $t^{-(2\ell-2)}$ copies, whereas the full joint local parity vector needs only order $t^{-\ell}$ copies. Two-copy joint SWAP signs have exactly the same law for identical centered Gaussian copies. These are sharp measurement-specific discrimination rates, not global estimation exponents. Existing exceptional connected aliases and an elementary independent-chirality construction preclude uniform consistency on the unseparated generic locus. The actual finite-matrix cycle covariance and all-cut formula are Lean-checked; we distinguish these checks from analytic rates, generic chart geometry and finite rank arithmetic.
+\end{abstract}
+\noindent\textit{Unrefereed preprint.} The foundational exact reconstruction argument is supplied in the accompanying R9--R11 proof notes, not replaced by a rank test.
+\section{Question and main results}
+Covariance tomography measures substantially more than a scalar marginal purity. Conversely, a reduced purity is a simple experimentally meaningful entropy coordinate. Does a collection of these scalars determine the underlying global pure covariance, modulo the transformations that cannot change the scalars at all? A closely related but different problem is the Gaussian marginal compatibility problem \cite{eisert}. Local symplectic normal forms and the generic dimension of Gaussian orbits are classical \cite{serafini}; ordinary scalar principal-minor cycle invariants also have a substantial literature \cite{brunel}. Neither fact alone supplies the global pure-covariance inverse in question here.
+ 
+We distinguish three issues. Exact identifiability refers to equality of readings, including comparison with nongeneric competitors. Conditioning refers to a quantitative inverse in a particular quotient metric. Statistical recovery depends separately on how a scalar is read. In particular a parity-string shot near the vacuum is not a fixed-variance Gaussian observation.
+
+\begin{center}
+\begin{tabular}{@{}p{.30\textwidth}p{.60\textwidth}@{}}
+\hline
+Regime & Result and scope\\ \hline
+Generic exact, $n\ge7$ & R11 lower-bound reconstruction implication, written all-size rank construction, arbitrary pure competitors.\\
+Six modes & Separate fifth-order direction-conic certificate; retained-pair test fails.\\
+Balanced menu & Sharp row-count floor $d+5n+4$ attained on an infinite family; a neighboring $d+5n+5$ menu has actual ranks certified at 17, 19, 23.\\
+Compact regular references & Lipschitz reconstruction against energy-bounded competitors, with explicit local and global margins.\\
+Even cycle $\ell$ & Exact rational signed contrast, $\ell$th-order ill-conditioning; binary versus joint parity discrimination exponents $2\ell-2$ and $\ell$.\\
+Full generic locus & No uniform consistency without genuine quantitative separation from exceptional alias families.\\
+\hline
+\end{tabular}
+\end{center}
+
+\section{Physical model and quotient}
+Write $J=\bigoplus_i\begin{pmatrix}0&-1\\1&0\end{pmatrix}$, in vacuum-$I$ units. Our state manifold consists of real positive symmetric $V$ satisfying $VJV=J$. First moments are zero. For whole-mode cut $S$, write
+\[
+ f_S(V)=\det V_S,\qquad p_S(V)=f_S(V)^{-1/2}.
+\]
+For centered Gaussian states these are the determinant coordinate and reduced purity, respectively. In the convention
+$W_S(z)=\pi^{-|S|}(\det V_S)^{-1/2}\exp(-z^t V_S^{-1}z)$, the Gaussian overlap
+$(2\pi)^{|S|}\int W_S^2=p_S$ and the Wigner parity identity $\pi^{|S|}W_S(0)=p_S$
+give both interpretations \cite{renyi2,parity}. In particular $0<p_S\le1$ because it is a density-matrix purity.
+These identifications are standard, not new. The complementary identity $f_S=f_{S^c}$ follows from $V^{-1}=-JVJ$ and the Jacobi complementary-minor identity.
+
+Local matrices $Q_i$ with $\det Q_i=1$ preserve all readings; so do block congruences with every determinant equal to $-1$, each factored into a determinant-one matrix and the same reflection $\diag(1,-1)$ (simultaneous reversal). Mixed signs are not allowed in the equivalence. Labels are fixed. A generic local quotient has dimension $d=n(n-2)$ \cite{serafini}. One convenient global coordinate construction thermalizes every singleton by determinant-one congruence to $\nu_i I_2$. In complex $q+ip$ coordinates we then write
+\[
+ Vz=Hz+K\bar z,\qquad K=K^t,\ K_{ii}=0,
+ \qquad H=(I+KK^*)^{1/2}.
+\]
+The positivity and purity conditions are equivalent to this construction (e.g. Takagi factorization of $K$). The remaining local rotations send $K_{ij}$ to $e^{i(\theta_i+\theta_j)}K_{ij}$. Simultaneous reversal conjugates $K$. For $n\ge3$, at full support, fixing the $n$ anchors $K_{0i}$ ($i>0$) and $K_{12}$ real positive fixes the phase gauge, apart from a simultaneous $-I_2$ rotation at all sites, which acts trivially on $K$. The dimension count follows directly: $n(n-1)$ real hollow complex coordinates minus $n$ phase constraints. The allowed quotient metric below is the minimum Frobenius distance over local rotations and common conjugation in these thermally normalized representatives.
+
+\section{Exact reconstruction and acquisition certificates}
+\subsection{What the lower-bound implication actually says}
+For a kept cut family $\mathcal F$ containing all singletons, call a cut \emph{retained for $ij$} if it contains both or neither. The existing R11 argument has the following exact deterministic form. We record it here because a Jacobian rank alone would not prove global uniqueness.
+\begin{theorem}[R11 implication, $n\ge7$]
+\label{thm:r11}
+Suppose a reference positive pure covariance $B$ has algebraically independent singleton determinant values, $d$ algebraically independent kept determinant values, and for every $ij$ some $d-4$ algebraically independent retained determinant values. Suppose the reference response map has the triangle test: if the response to
+\[
+ \delta_B(L_{ik}(X)+L_{ij}(Y)-L_{jk}(Z))=0
+\]
+on the kept family, then $X=0$ for distinct $i,j,k$. Here $L_{ij}(X)$ has blocks $X$ and $-\operatorname{adj}X$ in positions $ij,ji$ and $\delta_B(L)=LB+BL^t$. Then every positive pure $A$ with the same kept readings satisfies $A_{ij}=Q_i B_{ij}Q_j^t$ with $\det Q_i=\sigma\in\{1,-1\}$ independent of $i$.
+\end{theorem}
+The implication, including the arbitrary competitor quantifier, is in \texttt{Orbit.lower\_global} and \texttt{Orbit.conclusions} of the accompanying R11 proof. Here is the proof structure. Apply field derivations to the entries of a pure covariance; they satisfy its tangent equations without any smoothness assumption on the competitor. The independent singleton data force local invisible infinitesimal stabilizers to vanish via the symplectic trace identity. The tangent space injects into two symmetric position matrices of total dimension $n(n+1)$. Prescribing the $d$ independent readings and adding $3n$ local invisible directions gives an injective square linear map to this tangent packing, hence enough derivatives to realize all edge directions modulo local actions. For each pair $ij$, the $d-4$ retained values and the four edge directions give a second square surjection at the reference; the triangle test supplies injectivity. Matching each competitor edge response to the corresponding reference edge is therefore well-defined. For distinct $i,j,k$ the commutator comparison, modulo local terms, gives $F_{ik}(XZ)=F_{ij}(X)F_{jk}(Z)$. One must use the same derivations when differentiating matching identities; the R11 one-way proof explicitly subtracts the quiet terms. A nonzero kernel element propagates to all edges by multiplication along triangles, then matrix units force all maps zero, contradicting the singleton independence. Thus the $F_{ij}$ are isomorphisms and synchronize as $F_{ij}(X)=P_iXP_j^{-1}$. Singleton traces determine the block ratios. A final determinant-one positive singleton alignment by the $2\times2$ Cayley--Hamilton identity gives the desired congruence. This is a global fiber comparison, not a local inverse theorem.
+
+The exact rational chart $X>0,C=C^t$ with $Z=X^{-1}$ and
+\[
+ V=\binom{I}{C}Z\begin{pmatrix}I&C\end{pmatrix}+\diag(0,X)
+\]
+covers positive pure covariances in position--momentum order. Nonzero rational Jacobian minors prove algebraic independence at generic chart parameters. The all-size triangle witness needs only six modes and single/pair rows, padded by spectators; singleton rank follows from the unsigned complete-graph incidence near vacuum. The R11 generic passage excludes a single proper algebraic exceptional locus: comparisons at fully algebraically independent chart tuples exclude a full-dimensional semialgebraic set of bad reference points, and denominators can be cleared. This uses standard real-algebraic geometry, not a Lean proof of quantifier elimination.
+
+\subsection{Prior sparse families and the six-mode boundary}
+For $n\ge7$ a seven-site clique plus a path supplies the retained rank induction, using the Schur increment for a new weakly coupled mode. Its count is $n^2+14n-84$. The R11 independent core-15 construction improves it to $n^2+6n-40$ for $n\ge15$. The quadratic increment tests, base minors and rational arithmetic are in the technical appendix. For $n=6$, complementary cut equality gives 31 distinct nonconstant readings, $d=24$, and every retained-pair rank is at most 15 in the witnessed generic calculation rather than $d-4=20$. A separate complex image argument recovers the intrinsic mode action using nilpotent line directions. The R11 uncut fifth-order system has 1540 rows and 1287 quintic coordinates; modular rank 1276, with the eleven known conic monomials independent, gives exactly the conic of directions. This is a different proof; the rank calculation and full physical/gluing passage are written steps, while the abstract finite conic implication is Lean-checked. We do not apply Theorem~\ref{thm:r11}'s retained condition to six modes.
+
+\subsection{Balanced menus nearly saturate the retained row-count floor}
+Let all singles and pairs be used and add $T$ triples. Put $m=d+s$, so $T=(n^2-5n)/2+s$. Each fixed pair is separated by $2n-2$ singleton/pair rows. Every triple separates exactly $3(n-3)$ pairs. If at least $d-4$ independent rows must be retained for each pair, averaging their separating counts gives
+\[
+ s+4\ge 2n-2+\frac{6(n-3)}{n(n-1)}T.
+\]
+Consequently the exact necessary bound for this proof strategy is
+\begin{equation}
+ s\ge \frac{n(n-3)(5n-17)}{n^2-7n+18}
+      =5n+3-\frac{18n+54}{n^2-7n+18}.\label{eq:count}
+\end{equation}
+This is not an unrestricted information-theoretic lower bound beyond $d$.
+
+There is a one-row strengthening of the integer count. Assume $n\ge34$. The fractional subtraction in \eqref{eq:count} is less than one, so $s\ge5n+3$. If equality held, write $\delta_i$ for triple degree and $\lambda_{ij}$ for pair codegree. The separation cap would give $\delta_i+\delta_j-2\lambda_{ij}\le3n+9$. Summing over $j\ne i$, using $\sum_i\delta_i=3T$ and $\sum_{j\ne i}\lambda_{ij}=2\delta_i$, yields
+\[
+(n-6)\delta_i+3T\le(n-1)(3n+9),\quad
+\delta_i\le(3n+15)/2+27/(n-6).
+\]
+If $n$ is odd the first summand is integral and the last fraction strictly less than one. Hence every $\delta_i\le(3n+15)/2$, contradicting the total degree $n(3n+15)/2+9$. For arbitrary $n\ge61$, double the degree inequality:
+$2\delta_i\le3n+15+54/(n-6)<3n+16$.
+The doubled degrees are integral, so summing again gives the same contradiction to the total incidence. Thus $s\ge5n+4$ for odd $n\ge35$ or any $n\ge61$. Neither lower bound requires coprimality with 6.
+
+For $\gcd(n,6)=1$ and $n\ge37$, take the cyclic label set $\mathbb Z/n$. Include all nondegenerate three-term arithmetic progression triples. Every pair $\{a,b\}$ belongs to exactly the three distinct triples obtained by adjoining $2a-b$, $2b-a$, $(a+b)/2$. Invertibility of both 2 and 3 proves distinctness. Thus there are $n(n-1)/2$ triples, with degree $3(n-1)/2$ at each site and codegree 3 at each pair. Every triple translation orbit has length $n$, as no group element of order three exists. Add three full unused orbits, then five pairwise disjoint triples from a fourth unused orbit. Greedily a selected triple intersects at most nine translates, so $n>36$ suffices for five. There are $(n-1)(n-5)/6$ unused orbits initially, more than enough. The result has
+\[
+ m=d+5n+5.
+\]
+Vertex degree is at most $(3n+17)/2$ and codegree at least 3. Therefore each pair separates at most $3n+11$ triples and at most $5n+9$ total rows. Its retained row count is at least $d-4$. This is one row above the strengthened integer floor for the stated cyclic sizes.
+
+The floor is attained as a \emph{row-count} optimum on an infinite family. Let $13\mid n$, $\gcd(n,6)=1$, $n\ge65$, and $a=n/13$. Alongside all AP triples, add the translates of
+$\{0,a,3a\},\{0,a,4a\},\{0,a,6a\}$; their circular-difference sets in the order-13 subgroup are $\{1,2,3\},\{1,3,4\},\{1,5,6\}$. They are distinct non-AP orbits, and every pair inside the subgroup has codegree at least 4 because all six differences occur. Add the four disjoint triples obtained by multiplying each of $\{0,1,5\},\{2,10,11\},\{3,4,8\},\{7,9,12\}$ by $a$. Their circular differences show they are non-AP and outside all three added orbits. There are twelve degree-$(3n+17)/2$ vertices (all in the subgroup); remaining vertices have degree $(3n+15)/2$. High--high, high--low and low--low pair separations are at most $3n+9$, $3n+10$, $3n+9$ triple rows respectively, using codegrees $4,3,3$. Thus total separation is at most $5n+8=s+4$, with $s=5n+4$. This proves exact combinatorial optimality on these sizes, \emph{not} independent rank or actual reconstruction at those counts.
+
+At sizes 17, 19 and 23 use all AP triples, the additional full orbit representatives $(0,1,3),(0,1,4),(0,1,5)$ and additional triples $(0,1,6),(2,3,8),(4,5,10),(7,9,12),(11,13,14)$. The five extra triples are disjoint, but need not belong to one translation orbit. Both a symplectic shear/Hamiltonian derivative implementation at prime 131071 and distinct rational $X,C$ chart derivative at prime 1000003 (seed 731) certify every retained pair and full rank:
+\begin{center}
+\begin{tabular}{rrrrr}
+\hline
+$n$ & $m$ & $d$ & pairs tested & retained rank\\\hline
+17&345&255&136&251\\
+19&423&323&171&319\\
+23&603&483&253&479\\\hline
+\end{tabular}
+\end{center}
+All matrix inverses and arithmetic used in the certificates are exact modulo the specified primes. A nonzero minor with unit denominators proves rational nonvanishing. Combined with the R11 singleton and triangle proof and generic passage, these are finite-size generic reconstruction instances. The menu count alone does not establish a comparable all-size result.
+
+\section{A quantitative inverse on regular reference sets}
+Fix a finite list of $m$ tiny cuts. Let $\mathcal C_R$ be the closed anchor slice of thermally normalized hollow complex matrices, with anchors real nonnegative and $\|K\|_F\le R$. Every rotation orbit has a representative even with zero anchors (choose arbitrary phases for those zeros and solve the same independent linear phase equations). With nonzero anchors this representative is unique up to common conjugation. It is compact. Let $F(K)$ be the vector of $f_S$ values. Let $\mathcal A\subset\mathcal C_R$ be compact, with every reference having nonzero anchors, unique fiber up to conjugation against all competitors in $\mathcal C_R$, and smallest singular value of the real slice differential at least $\gamma>0$, with input Frobenius and output Euclidean norms.
+
+\begin{theorem}[Regular inverse]
+Set $B=1+2R$ and
+\[
+ L=\sqrt m B^6\big[14B^2(R+1)^2+\sqrt{12}B(1+R^2)\big],\qquad r_0=\gamma/L.
+\]
+For $K\in\mathcal A$, $K'\in\mathcal C_R$ put
+\[
+ \Delta=\min(\|K-K'\|_F,\|\bar K-K'\|_F).
+\]
+There is a positive separation margin $\delta_0$ (minimum of $\|F(K)-F(K')\|_2$ over $\Delta\ge r_0$, or arbitrary positive if empty), such that
+\[
+ \Delta\le C\|F(K)-F(K')\|_2,\qquad
+ C=\max(2/\gamma,2R/\delta_0).
+\]
+In particular this upper bounds the true orbit distance.
+\end{theorem}
+\begin{proof}
+Since $H=\sqrt{I+KK^*}\succeq I$, the Sylvester equation for its directional derivative is
+$HH_D+H_DH=DK^*+KD^*$. Its inverse Frobenius operator norm is at most $1/2$ in an eigenbasis of $H$, hence $\|H_D\|_F\le R\|D\|_F$. Differentiating again gives $\|H_{DE}\|_F\le(1+R^2)\|D\|_F\|E\|_F$. Realification of the linear plus antilinear parts has squared Frobenius norm twice the sum of their squared complex Frobenius norms. Thus $\|V_D\|_F\le\sqrt2(R+1)\|D\|_F$ and $\|V_{DE}\|_F\le\sqrt2(1+R^2)\|D\|_F\|E\|_F$. The eigenvalues of $V$ and each principal block belong to $[1/B,B]$ by positivity, the norm bound on $H,K$ and purity. For the determinant of a block $M$ of size at most six,
+\[
+ D_E D_D\det M=\det M\left[
+ \tr(M^{-1}M_D)\tr(M^{-1}M_E)
+ -\tr(M^{-1}M_E M^{-1}M_D)+\tr(M^{-1}M_{DE})\right].
+\]
+Cauchy--Schwarz and the above operator/Frobenius bounds give precisely the stated Hessian bound $L$ for the vector. Along a line in the convex anchor slice, Taylor's remainder is at most $L\|K'-K\|^2_F/2$. The least singular value implies $\|F(K')-F(K)\|\ge\gamma\|K'-K\|_F/2$ within $r_0$; same for conjugate $K$. Outside that radius the compact separation minimum is positive by uniqueness of the reference fiber, and the distance is bounded by $2R$. Combining gives the claim.
+\end{proof}
+The constants highlight the two distinct requirements, local differential conditioning and global competitor isolation. The latter is a semialgebraic minimization if the compact class is specified via polynomial constraints; quantitative certification can be expensive. We neither supply a practical optimizer nor claim uniform conditioning on all generic references.
+
+For each kept cut perform $N$ independent binary parity-string measurements, clipped empirical mean $\widehat p_S$ in $[B^{-3},1]$, and $\widehat f_S=\widehat p_S^{-2}$. The inverse-square map is $2B^9$-Lipschitz on this interval; variance per parity mean is at most $1/N$. Therefore $\mathbb E\|\widehat F-F\|^2\le4B^{18}m/N$. An exact least-squares fit over compact $\mathcal C_R$ has data discrepancy at most twice the empirical error. The expected orbit error is thus at most $4B^9 C\sqrt{m/N}$, using $mN$ copies. The result permits a nongeneric fit but requires a compact regular reference class. No algorithmic runtime guarantee follows.
+
+\section{An exact rational cycle contrast and statistical lower witness}
+Use all-position then all-momentum order in this section, so $J=\left(\begin{smallmatrix}0&-I\\I&0\end{smallmatrix}\right)$. For even $\ell\ge4$, on an $\ell$-site cycle let $A_+$ have unit edges and $A_-$ the same symmetric adjacency with one edge switched to $-1$. Define
+\[
+ M_\pm=I-tA_\pm,\quad
+ X_\pm=2M_\pm^{-1}-I,\quad
+ V_\pm=\diag(X_\pm,X_\pm^{-1}).
+\]
+For $0<t<1/2$ these are strictly positive and pure. Indeed $A=W+W^t$ for an orthogonal signed cyclic shift. The Gram identities
+$2I-A=(W-I)^t(W-I)$ and $4I-A^2=(W-W^t)^t(W-W^t)$ give positivity of $I-tA$ and $I-t^2A^2$; congruence by $I-tA$ proves positivity of $X$. Block multiplication proves $VJV=J$. Alternating diagonal sign matrix $D$ gives $DAD=-A$ and hence $DXD=X^{-1}$. Singletons are already thermal, and the antilinear matrix is
+$K=(X-X^{-1})/2=2tA(I-t^2A^2)^{-1}$. Add vacuum spectators if required.
+
+The alternating product of unit edge phases of $K$ and their conjugates is rotation invariant: every vertex contributes adjacent factors with opposite exponents. For $0<t\le1/8$,
+\[
+\|K-2tA\|_{\rm op}\le16t^3/(1-4t^2)\le4t/15
+\]
+by the Neumann series and $\|A\|_{\rm op}\le2$. Thus dominant cycle edges retain their signs and magnitudes at least $t$. The alternating unit products are exactly $+1$ and $-1$; common conjugation leaves both unchanged.
+For aligned unit phase factors $u_e,v_e$ (conjugate both on alternating edges),
+$2\le\sum_e|u_e-v_e|$ by telescoping, and Cauchy--Schwarz gives $4\le\ell\sum_e|u_e-v_e|^2$. Radial magnitudes $a_e,b_e\ge t$ satisfy
+$|a_eu_e-b_ev_e|^2=(a_e-b_e)^2+a_eb_e|u_e-v_e|^2$.
+Summing squared differences, and including both symmetric copies of each edge in the Frobenius norm, yields
+\[
+ \operatorname{dist}_{\rm orbit}(V_+,V_-)\ge 2\sqrt2\,t/\sqrt\ell.
+\]
+Off-cycle entries induced by the inverse cannot decrease the sum. The norm estimate and physical identification are written; the weighted finite holonomy inequality is Lean-checked.
+
+For a subset $S$ of cycle labels, let $P_S$ be its diagonal selector and
+$D_\pm^S=\det(I-2P_S-tA_\pm)$, $D_\pm=\det M_\pm$. The determinant lemma applied to a genuine coordinate inclusion gives
+\[
+ x_\pm(S):=\det (X_\pm)_S=(-1)^{|S|}D_\pm^S/D_\pm,
+ \qquad f_S(V_\pm)=x_\pm(S)^2.
+\]
+For clarity, this cycle-sign mechanism in the scalar determinant is classical \cite{brunel}. A nonzero permutation on a scalar cycle graph has fixed points and disjoint transpositions or is a full oriented cycle: a step which does not immediately return must continue in the same direction by injectivity. Therefore the only products whose signs change are the two oriented cycle terms, each with signed factor $-t^\ell$ times the product of edge signs. For arbitrary diagonal entries the contrast is exactly the same:
+$D_+-D_- =D_+^S-D_-^S=-4t^\ell$. Hence
+\begin{equation}
+ x_+(S)-x_-(S)=\frac{(-1)^{|S|}(-4t^\ell)(D_--D_-^S)}{D_+D_-}.
+ \label{eq:ratio}
+\end{equation}
+This is an exact finite identity, not merely an asymptotic cancellation claim. It gives $O(t^\ell)$ discrepancy in every marginal determinant (and purity); a singleton has nonzero leading determinant contrast $16t^\ell$ since $D_--D_-^S\to2$ and $x_++x_-\to2$. In fact even-cardinality $S$ has an additional cancellation. The entire pure physical matrix construction, actual finite selector and every-cut identity are checked in \texttt{TinyGaussian.actual\_allcut\_cayley\_pair}, not just the abstract sign pattern. Energy and asymptotic metric/measurement arguments remain separate written steps.
+
+For a single binary parity-string shot on any cut splitting the cycle, the rare probability is $\Theta(t^2)$: expand $X=I+2tA+2t^2 A^2+O(t^3)$, so $\log\det X_S=2t^2\sum_{i\in S,j\notin S} A_{ij}^2+O(t^3)$, positive quadratic coefficient. Cuts not splitting have parity mean 1 in both families. Thus chi-square, and hence squared Hellinger, is $O(t^{2\ell-2})$ uniformly over the finite action menu. Sequential affinity recursion bounds transcript squared Hellinger by $C Nt^{2\ell-2}$ even when each next cut depends on previous outcomes, and also for revealed finite independent randomization (hiding the seed cannot increase distinguishability by data processing). Taking $t=cN^{-1/(2\ell-2)}$ small and using the two-point metric testing bound gives expected orbit error at least $c' N^{-1/(2\ell-2)}$. This is an explicit pairwise lower witness, including at any energy cap $E>2n$ by choosing small $t$, not a global minimax equality. The restriction to one binary parity string per copy matters. For the known simple alternatives at fixed $t$, the lower bound $\Omega(t^{-(2\ell-2)})$ on copies for constant-error discrimination is sharp: a singleton has mean difference $\Theta(t^\ell)$ and rare probability $\Theta(t^2)$. Its squared Hellinger distance is therefore $\Theta(t^{2\ell-2})$, so repetitions suffice at the reciprocal scale.
+
+\subsection{Joint local parity versus one binary string}
+For any centered Gaussian covariance, all subset products of commuting single-copy local photon parities have means $p_S$. On two identical copies, local SWAP operators commute, and the product on $S$ has expectation $\tr(\rho_S^2)=p_S$ by the trace-swap identity \cite{swap}. The Walsh inversion of these subset moments yields exactly the same joint sign law in both experiments:
+\[
+ P(\epsilon)=2^{-\ell}\sum_{S\subseteq[\ell]}p_S\prod_{i\in S}\epsilon_i.
+\]
+This equality depends on the centered Gaussian Wigner/purity identity; it does not assert equality of the operators or of their joint laws for arbitrary states. One full-vector shot uses one copy for photon parity or two identical copies for local SWAP.
+
+\begin{theorem}[Exact discrimination exponent for the cycle family]
+For fixed even $\ell\ge4$ and the two Cayley alternatives as $t\downarrow0$, the all-odd joint sign probabilities satisfy
+\[
+ P_+(-1,\ldots,-1)=4t^\ell+O(t^{\ell+2}),\quad
+ P_-(-1,\ldots,-1)=O(t^{\ell+2}).
+\]
+Consequently the joint single-shot squared Hellinger distance is $\Theta(t^\ell)$ and the number of independent full-vector shots necessary and sufficient for constant-error discrimination of these known alternatives is $\Theta(t^{-\ell})$.
+\end{theorem}
+\begin{proof}
+Use independent small real weights $z_e$ for every cycle edge in place of $t$ and define $A(z)$ and $X=(I+A)(I-A)^{-1}$. The alternating diagonal sign matrix satisfies $D A(z)D=-A(z)$ even with unequal weights, so $D X D=X^{-1}$ and $p_S=1/\det X_S$. The all-odd probability
+$P(z)=2^{-\ell}\sum_S(-1)^{|S|}/\det X_S$ is real analytic around zero. Simultaneous switching of the two incident edge weights at any vertex amounts to conjugating $X$ by a diagonal sign matrix, so each Taylor monomial of nonzero coefficient has even sum of exponents incident at every vertex. If neither incident edge occurs in a monomial at some vertex, set those two weights to zero: that vertex is vacuum, and terms for $S$ and $S\mathbin\triangle\{v\}$ cancel identically in the Fourier sum. Hence such a coefficient vanishes. Every surviving monomial has incident degree at least two at each vertex, so total degree at least $\ell$.
+
+At degree exactly $\ell$ each incident degree is two. On the even cycle the only patterns are product of all weights once, or either of the two alternating perfect matchings with the chosen weights squared. For a matching, set all other weights zero. The covariance splits into independent two-mode pairs; the singleton principal $X$ determinant is $(1+z_e^2)/(1-z_e^2)$ and full-pair parity is one. The pair's all-odd probability is therefore $z_e^2/(1+z_e^2)$, giving coefficient one for each matching monomial.
+
+The remaining coefficient is determined by the exact formula \eqref{eq:ratio}: since the two-sign difference of the purity equals $-(x_+-x_-)/(x_+x_-)$,
+\[
+ p_S(V_+)-p_S(V_-)=4t^\ell[(-1)^{|S|}-1]+O(t^{\ell+2}).
+\]
+All denominators are nonzero at zero; the remainder improves by a power because bipartite switching implements $t\mapsto-t$, so all series along a fixed sign ray are even. Fourier summation with all-odd signs gives contrast $4t^\ell+O(t^{\ell+2})$. Only the all-edges-once monomial changes sign at degree $\ell$, giving its coefficient two. This proves the expansions stated above.
+
+The all-odd event contributes squared difference of square roots $\Theta(t^\ell)$ to squared Hellinger. Conversely every joint cell differs by $O(t^\ell)$ by Fourier inversion of the finite all-cut purity contrasts, hence total variation is $O(t^\ell)$ and squared Hellinger is bounded by a constant times it. Independent-shot affinities multiply, so the inverse Hellinger-square scale is necessary and sufficient for fixed discrimination error (e.g. at most $1/4$). An explicit sufficient test counts the all-odd event: at $N=Ct^{-\ell}$ it appears under $+$ with probability bounded close to one for large fixed $C$, and under $-$ with probability $O(t^2)$.
+\end{proof}
+The relation of a one-photon-per-site Gaussian boson sampling event to graph perfect matchings via the hafnian is known \cite{hafnian}. Here the determinant--Walsh proof establishes a measurement-specific discrimination comparison, rather than a new matching-amplitude formula. This contrast explains why retaining the vector rather than only one product can be decisive even without additional probe settings. It is a sharp two-point testing result, not an optimal arbitrary-state estimator. It does not apply to uncentered or miscalibrated measurements without further analysis.
+
+\section{Nonuniformity and exact aliases}
+The previous independent R9 reviewer proved a stronger exceptional connected nonidentifiability construction: a signed bouquet of at least two triangles meeting one center, optional leaf. In the graph shear covariance $X=I,C=tA$, an internal shear removes $C_{SS}$, leaving reduced symplectic spectra determined by singular values of the crossing adjacency. Each crossing graph is a forest, so row and column sign switches eliminate any outer-edge sign in every cut independently. However outer modes across different triangles have cross block $t^2 e_p e_p^t$ and singleton $\diag(1,1+2t^2)$, forcing synchronized local stabilizers $\pm I_2$ for determinant-one transformations. For determinant-minus-one transformations the corresponding matrices are $\pm\diag(-1,1)$; factoring out the common reversal reduces to the same sign synchronization. Outer signs are therefore fixed except simultaneous reversal. This gives at least $2^{k-1}$ inequivalent choices for $k\ge2$ triangles with identical all-cut spectra. The original R9 argument at unit weight scales directly to nonzero small $t$; adding spectators yields examples for all $n\ge5$. The extra leaf keeps the six-mode example connected. We credit the prior independent proof, not a new alias discovery.
+
+An alternative independent chirality example is even simpler for $n\ge8$. Take two four-cycle components in the hollow $K$ chart with small edge magnitudes and a purely imaginary edge in each, so each alternating product is nonreal. Conjugate exactly one component. All reduced spectra and purities are unchanged: the global covariance is the product of its two components, and reversal on an entire component preserves each of its reduced spectra. But no collection of local rotations identifies the reversed component, and a common reversal would reverse the untouched component. The quotient orbits are disjoint compact sets at positive distance.
+
+Uniform consistency over the whole generic locus is consequently impossible even if exact reconstruction holds at every generic point. Approximate the two inequivalent exact-alias endpoints by fully generic points as closely as desired while retaining fixed separation. All their finite cut law differences tend to zero. Choose approximants depending on $N$ so that the single-copy TV error is $o(1/N)$, making the entire transcript TV tend to zero. For joint local parity readout, all $2^n$ probabilities are finite Fourier combinations of all subset parity means, so identical all-cut purities imply identical joint parity law at these endpoints as well. This last nonuniformity is not restricted to the single-string architecture; the previous section distinguishes the two measurement-specific cycle exponents. The compact regular-set result avoids this issue by a genuine separation margin. The exact cycle contrast identifies a sharper near-vacuum conditioning mechanism; it is not the global rate of a class with exact aliases.
+
+\section{Verification boundaries and reproducibility}
+The accompanying R11 proof contains an actual algebraic implication for all positive pure competitors; generic rank transfer, the complex six-mode geometric argument and real exceptional-locus projection require the accompanying written proofs and exact finite certificates. The new sharp cyclic row-count theorem is combinatorial; rank sufficiency for the balanced designs outside the three enumerated sizes has not been established. Exact finite modular certificates do not prove a numerical conditioning margin.
+
+The new verified finite-matrix endpoint checks $V\succ0$, $VJV=J$, invertibility of both loaded matrices, and the actual all-cut identity \eqref{eq:ratio} and squared determinant contrast without assuming any spectral gap, matrix coefficients or permutation classification conclusion. It uses explicit finite Gram floors and the cycle trichotomy. Separate Lean modules check the cycle monomial parity degree, local remainder inverse, compact separation assembly and finite weighted risk conditional on the score variance. Analytic Hessian control, global compactness margin certification, actual orbit normalization, joint parity analytic coefficient and likelihood arguments are written. A clean source-only replay of 17 additive modules and two separate standalone modules (degree-two classification and unrestricted large-size integer obstruction) succeeded with strict warnings using Lean 4.34.1 and the pinned Mathlib; seven native root replays succeeded, with only standard axioms in the printed inventory. The added weighted holonomy, integer-degree obstruction and degree-two monomial classification modules check the explicit finite inequalities and exponent patterns, not the entire analytic series, physical or hypergraph argument. A complete end-to-end Lean theorem of every claim in this manuscript is not claimed.
+
+\appendix
+\section{Foundational proof and replay map}
+This manuscript uses the earlier R11 reconstruction implication as a prerequisite, rather than replacing a substantial global argument with a finite Jacobian test. The accompanying technical archive contains the relevant R11 reconstruction notes and source dependency closure, including \texttt{notes/Reconstruction.md}, \texttt{notes/Lower-bounds.md}, \texttt{notes/Six.md}, \texttt{notes/Direction-conic.md}, \texttt{proofs/Lower.lean}, \texttt{proofs/Consequences.lean} and the rank scripts. The detailed field-derivation comparison, triangle test, chart nonvanishing and exceptional-locus argument are in those notes. The R10 independent \texttt{Smaller.md} supplies the sparse induction and per-step obstruction. R9 independent \texttt{Higher.md} supplies the original connected aliases and prior dimension-minimal finite recovery result. These foundational reconstruction proofs are included for independent scrutiny; this article alone is not a self-contained Lean replacement for them.
+
+The new finite certificate scripts and exact logs are under \texttt{tests/}: two independent modular rank parameterizations (all retained pairs), rational Cayley checks over all cuts, and joint parity coefficient checks. \texttt{new-proof/} contains source-only Lean modules, strict logs, native endpoint replays and dependency replay script. \texttt{VERIFICATION.md} distinguishes checked algebra, written analytic and generic geometry steps; \texttt{SHA256SUMS} identifies exact archived bytes. No compiled project objects are required. No runtime or all-size balanced rank claim follows from the tests.
+
+\section*{Acknowledgements}
+The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies. OpenAI ChatGPT assisted with mathematical development, formalization, computation and drafting. Google Gemini assisted with mathematical critique and refinement, including targeted review of this manuscript and the joint-parity testing question. The foundational R9--R11 independent reviewer arguments and exact certificates are credited in the technical appendix.
+
+\begin{thebibliography}{9}
+\bibitem{serafini} A. Serafini and G. Adesso, Standard forms and entanglement engineering of multimode Gaussian states under local operations, \emph{J. Phys. A} 40 (2007), doi:\href{https://doi.org/10.1088/1751-8113/40/28/S13}{10.1088/1751-8113/40/28/S13}.
+\bibitem{eisert} J. Eisert, T. Tyc, T. Rudolph and B. C. Sanders, Gaussian quantum marginal problem, \href{https://arxiv.org/abs/quant-ph/0703225}{arXiv:quant-ph/0703225}.
+\bibitem{renyi2} G. Adesso, D. Girolami and A. Serafini, Measuring Gaussian quantum information and correlations using the R\'enyi entropy of order 2, \href{https://arxiv.org/abs/1203.5116}{arXiv:1203.5116}.
+\bibitem{parity} K. Banaszek and K. W\'odkiewicz, Direct probing of quantum phase space by photon counting, \emph{Phys. Rev. Lett.} 76 (1996), 4344--4347, \href{https://doi.org/10.1103/PhysRevLett.76.4344}{doi:10.1103/PhysRevLett.76.4344}.
+\bibitem{swap} A. K. Ekert, C. M. Alves, D. K. L. Oi, M. Horodecki, P. Horodecki and L. C. Kwek, Direct estimations of linear and nonlinear functionals of a quantum state, \emph{Phys. Rev. Lett.} 88 (2002), 217901, \href{https://doi.org/10.1103/PhysRevLett.88.217901}{doi:10.1103/PhysRevLett.88.217901}.
+\bibitem{brunel} V.-E. Brunel and J. Urschel, Recovering a magnitude-symmetric matrix from its principal minors, \emph{Linear Algebra Appl.} 703 (2024), 232--267, \href{https://doi.org/10.1016/j.laa.2024.09.004}{doi:10.1016/j.laa.2024.09.004}.
+\bibitem{hafnian} K. Br\'adler, P.-L. Dallaire-Demers, P. Rebentrost, D. Su and C. Weedbrook, Gaussian boson sampling for perfect matchings of arbitrary graphs, \emph{Phys. Rev. A} 98 (2018), 032310, \href{https://doi.org/10.1103/PhysRevA.98.032310}{doi:10.1103/PhysRevA.98.032310}.
+\end{thebibliography}
+\end{document}
