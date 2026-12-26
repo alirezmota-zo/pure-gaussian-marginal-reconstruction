@@ -26,3 +26,7 @@ OpenAI ChatGPT assisted with mathematical development, formalization, computatio
 The [archive concordance](CONCORDANCE.md) records the internal provenance of R9–R11, including the R10 heading retained in the R11 directory. The sign argument cites [Urschel et al., Lemma 2](https://proceedings.mlr.press/v70/urschel17a/urschel17a.pdf#page=5) and the [two-copy signed ring](https://github.com/alirezmota-zo/gaussian-two-copy/blob/12d06eb872762be021c0678d3fd0d8b57c0269af/two_copy.tex#L347). The Cayley pair has a nonzero order-ℓ singleton contrast.
 
 The theorem statements and Lean sources are unchanged. The accompanying receipts document the original checks. The editorial revision was prepared with OpenAI Codex.
+
+---
+
+[Voluntary gifts](https://alirezmota-zo.github.io/donate)
