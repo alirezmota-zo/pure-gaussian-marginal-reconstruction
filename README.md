@@ -1,5 +1,7 @@
 # Reconstruction of Pure Gaussian States from Tiny Marginal Purities: Near-Minimal Experiments and Stability Barriers
 
+**Lean supplement of 27 December 2026.** [Finite parity experiments and cycle tests](formal/2026-12-27/README.md) gives the exact assumptions, conclusions and replay instructions. The manuscript and its archived proof files are unchanged.
+
 **Ali Reza Motavalli** · Independent researcher · [ORCID 0009-0002-7640-125X](https://orcid.org/0009-0002-7640-125X)
 
 [Read the preprint (PDF)](TinySubsystems.pdf) · [LaTeX source](TinySubsystems.tex) · [Reproducibility archive](pure-gaussian-marginal-reconstruction-reproducibility.zip)
