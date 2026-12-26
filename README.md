@@ -13,6 +13,14 @@ This unrefereed preprint studies reconstruction of centered, pure, labeled singl
 
 The finite Cayley covariance construction, exact all-cut identity and selected algebraic, combinatorial and risk inequalities have Lean proofs. The precise verification boundary is in [VERIFICATION.md](VERIFICATION.md); foundational generic geometry and analytic/statistical steps are also documented as written arguments. The reproducibility archive contains relevant scientific supporting proofs, exact modular and rational test scripts and source-only replay instructions.
 
-The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies. OpenAI ChatGPT assisted with mathematical development, formalization, computation and drafting. Google Gemini assisted with mathematical critique and refinement.
+The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
 
-**Citation and license:** [CITATION.cff](CITATION.cff), [CC BY 4.0](LICENSE). No claim of external peer review or established historical priority.
+OpenAI ChatGPT assisted with mathematical development, formalization, computation and drafting. In the original study, Google Gemini assisted with mathematical critique and refinement.
+
+**Citation and license:** [CITATION.cff](CITATION.cff), [CC BY 4.0](LICENSE). This preprint has not undergone external peer review.
+
+## Revision of 26 December 2026
+
+The [archive concordance](CONCORDANCE.md) records the internal provenance of R9–R11, including the R10 heading retained in the R11 directory. The sign argument cites [Urschel et al., Lemma 2](https://proceedings.mlr.press/v70/urschel17a/urschel17a.pdf#page=5) and the [two-copy signed ring](https://github.com/alirezmota-zo/gaussian-two-copy/blob/12d06eb872762be021c0678d3fd0d8b57c0269af/two_copy.tex#L347). The Cayley pair has a nonzero order-ℓ singleton contrast.
+
+The theorem statements and Lean sources are unchanged. The accompanying receipts document the original checks. The editorial revision was prepared with OpenAI Codex.
